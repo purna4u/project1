@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Financial</h1>
+  <div class="grid">
+    <div class="card">
+      <h2>Log weekly giving</h2>
+      <form method="post">
+        <div>
+          <label for="week">Week ending</label>
+          <input id="week" name="week" type="date" value="{{ request.form.week or '' }}" required>
+        </div>
+        <div>
+          <label for="tithes">Tithes</label>
+          <input id="tithes" name="tithes" type="number" min="0" step="0.01" placeholder="0.00" required>
+        </div>
+        <div>
+          <label for="offering">Offering</label>
+          <input id="offering" name="offering" type="number" min="0" step="0.01" placeholder="0.00" required>
+        </div>
+        <button type="submit">Add entry</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Giving history</h2>
+      <p><strong>Total tithes:</strong> ${{ '%.2f' % total_tithes }} | <strong>Total offering:</strong> ${{ '%.2f' % total_offering }}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Tithes</th>
+            <th>Offering</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in weekly_giving|reverse %}
+          <tr>
+            <td>{{ entry.week if entry.week else entry['week'] }}</td>
+            <td>${{ entry.tithes if entry.tithes else entry['tithes'] }}</td>
+            <td>${{ entry.offering if entry.offering else entry['offering'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

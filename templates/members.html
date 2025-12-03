@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Members</h1>
+  <div class="grid">
+    <div class="card">
+      <h2>Add a member</h2>
+      <form method="post">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Full name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" placeholder="name@example.com" type="email">
+        </div>
+        <div>
+          <label for="role">Role</label>
+          <input id="role" name="role" placeholder="Member, Elder, etc.">
+        </div>
+        <button type="submit">Add member</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Current members</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for member in members %}
+          <tr>
+            <td>{{ member.name if member.name else member['name'] }}</td>
+            <td>{{ member.email if member.email else member['email'] }}</td>
+            <td><span class="badge">{{ member.role if member.role else member['role'] }}</span></td>
+            <td style="text-align: right;">
+              <form class="inline-form" method="post" action="{{ url_for('delete_member', member_id=member.id if member.id else member['id']) }}">
+                <button type="submit" class="secondary">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

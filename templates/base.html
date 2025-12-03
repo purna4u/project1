@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>River Church CRM</title>
+    <style>
+      :root { --accent: #2f6bff; --bg: #f5f7fb; --card: #ffffff; }
+      body { font-family: "Segoe UI", Tahoma, sans-serif; margin: 0; background: var(--bg); color: #1f2937; }
+      header { background: var(--card); box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 1rem 1.5rem; position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+      nav a { margin-right: 1rem; text-decoration: none; color: #374151; font-weight: 600; }
+      nav a.active, nav a:hover { color: var(--accent); }
+      .container { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+      .card { background: var(--card); padding: 1.25rem; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+      .card h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+      table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid #e5e7eb; }
+      th { background: #f9fafb; font-size: .9rem; }
+      form { display: grid; gap: .6rem; margin-top: .5rem; }
+      label { font-weight: 600; font-size: .9rem; }
+      input, select { padding: .6rem .65rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+      button { background: var(--accent); color: white; border: none; border-radius: 8px; padding: .65rem .9rem; font-weight: 700; cursor: pointer; }
+      button.secondary { background: #e5e7eb; color: #111827; }
+      .inline-form { display: inline; }
+      .badge { display: inline-block; padding: .15rem .5rem; background: #eef2ff; color: #1d4ed8; border-radius: 999px; font-size: .8rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>River Church CRM</strong>
+      </div>
+      <nav>
+        <a href="{{ url_for('dashboard') }}" class="{% if request.path == '/' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('members_view') }}" class="{% if 'members' in request.path %}active{% endif %}">Members</a>
+        <a href="{{ url_for('financial_view') }}" class="{% if 'financial' in request.path %}active{% endif %}">Financial</a>
+        <a href="{{ url_for('settings_view') }}" class="{% if 'settings' in request.path %}active{% endif %}">Settings</a>
+      </nav>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
